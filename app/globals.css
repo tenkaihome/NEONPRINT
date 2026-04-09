@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* =========================================================
+   NEONPRINT — Soft Glass / Blue Indigo
+   ========================================================= */
+:root {
+  --bg: #060b18;
+  --bg2: #0c1428;
+  --surface: rgba(30, 50, 100, 0.4);
+  --glass: rgba(56, 189, 248, 0.06);
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --border: rgba(56,189,248,0.2);
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --font-main: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-main); }
+
+/* Animated bg gradient */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 20% 50%, rgba(56,189,248,0.05) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(129,140,248,0.05) 0%, transparent 50%);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.4); }
+
+.app-root { display: flex; flex-direction: column; height: 100vh; }
+
+/* GLASS HEADER */
+.glass-header {
+  height: 68px; flex-shrink: 0;
+  background: rgba(12,20,40,0.8); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+}
+.g-logo { display: flex; align-items: center; gap: 14px; }
+.g-icon-wrap {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(56,189,248,0.3), rgba(129,140,248,0.3));
+  border: 1px solid var(--border); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); box-shadow: 0 0 20px rgba(56,189,248,0.15);
+}
+.g-name-wrap { display: flex; flex-direction: column; }
+.g-name { font-size: 1.3rem; font-weight: 700; letter-spacing: 2px; color: var(--text); }
+.g-name span { color: var(--accent); }
+.g-sub { font-size: 0.68rem; color: var(--muted); letter-spacing: 1px; font-family: var(--font-mono); }
+
+.coffee-btn {
+  background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(129,140,248,0.15));
+  border: 1px solid var(--border); color: var(--accent);
+  padding: 9px 18px; border-radius: 10px; font-weight: 600; font-size: 0.8rem;
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  transition: all 0.2s; backdrop-filter: blur(10px);
+}
+.coffee-btn:hover { background: rgba(56,189,248,0.2); box-shadow: 0 0 20px rgba(56,189,248,0.2); }
+
+/* WORKSPACE */
+.g-workspace { display: flex; flex: 1; overflow: hidden; }
+
+/* SIDEBAR */
+.g-sidebar {
+  width: 340px; flex-shrink: 0;
+  background: rgba(12,20,40,0.5); backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border);
+  padding: 20px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.g-card {
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px; backdrop-filter: blur(10px);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.g-card-title { font-size: 0.72rem; letter-spacing: 2px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+
+.g-dropzone {
+  border: 1px dashed var(--border); border-radius: 10px; height: 100px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; cursor: pointer; color: var(--muted); transition: all 0.3s;
+  font-size: 0.85rem;
+}
+.g-dropzone:hover, .g-dropzone.active {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(56,189,248,0.05);
+  box-shadow: 0 0 20px rgba(56,189,248,0.08);
+}
+
+.g-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
+.g-field-label {
+  display: flex; justify-content: space-between;
+  font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; font-weight: 600;
+}
+.g-field-label span { color: var(--accent); font-family: var(--font-mono); }
+
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { height: 3px; background: rgba(56,189,248,0.2); border-radius: 2px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); margin-top: -5.5px; cursor: pointer; box-shadow: 0 0 8px var(--accent); }
+input[type=range]:focus { outline: none; }
+
+.g-input {
+  width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border); color: var(--accent);
+  font-family: var(--font-mono); padding: 10px; border-radius: 8px;
+  font-size: 0.9rem; outline: none; letter-spacing: 4px; transition: border 0.2s;
+}
+.g-input:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(56,189,248,0.1); }
+
+.g-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g-btn {
+  background: var(--glass); border: 1px solid var(--border); color: var(--text);
+  padding: 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; transition: all 0.2s; backdrop-filter: blur(10px);
+}
+.g-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.1); }
+.g-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.g-tip {
+  background: rgba(56,189,248,0.04); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px;
+  font-size: 0.82rem; color: var(--muted); line-height: 1.5;
+}
+.g-tip strong { color: var(--accent); }
+.g-tip code { color: var(--accent2); font-family: var(--font-mono); }
+
+/* CANVAS */
+.g-canvas { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.g-canvas-header {
+  height: 52px; flex-shrink: 0;
+  background: rgba(12,20,40,0.5); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+}
+.g-canvas-tag { font-size: 0.72rem; letter-spacing: 2px; color: var(--muted); font-weight: 600; }
+.g-palette { display: flex; gap: 10px; }
+.g-sw { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; }
+.g-sw:hover { transform: scale(1.2); }
+.g-sw.active { border-color: white; box-shadow: 0 0 10px currentColor; }
+
+.g-canvas-body { flex: 1; overflow: auto; padding: 24px; display: flex; align-items: center; justify-content: center; }
+.g-output { font-family: var(--font-mono); font-size: calc(5px + 0.25vw); line-height: 1; white-space: pre; user-select: none; transition: color 0.3s; }
+
+/* MODAL */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.overlay.show { opacity: 1; pointer-events: auto; }
+.modal { background: rgba(12,20,40,0.95); border: 1px solid var(--border); border-radius: 20px; padding: 32px; max-width: 380px; width: 100%; text-align: center; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 40px rgba(56,189,248,0.1); backdrop-filter: blur(20px); }
+.close-btn { position: absolute; top: 14px; right: 14px; background: none; border: none; color: var(--muted); cursor: pointer; padding: 4px; border-radius: 6px; }
+.close-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+.modal h2 { font-size: 1.2rem; font-weight: 700; margin: 12px 0 4px; }
+.modal p { font-size: 0.85rem; color: var(--muted); }
+.qr-wrap { background: white; padding: 14px; border-radius: 12px; display: inline-block; margin: 16px 0; }
+.modal a { color: var(--accent); font-size: 0.8rem; text-decoration: none; }
+.modal a:hover { text-decoration: underline; }
